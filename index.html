@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARAK BOT | فروشگاه ربات‌های پیشرفته</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Iran+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0a1a;
+            --card-bg: linear-gradient(145deg, #1a1a2a, #0f0f1f);
+            --accent: #00a8ff;
+            --accent-hover: #0090e0;
+            --text: #ffffff;
+            --text-secondary: #a0a0c0;
+            --success: #00ff8c;
+            --error: #ff3860;
+            --warning: #ffdd57;
+            --transition: 0.3s ease;
+        }
+
+        body {
+            font-family: 'Iran Sans', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid #222;
+            background: #0f0f1f;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header .logo i {
+            color: var(--accent);
+        }
+
+        header button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text);
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        header button:hover {
+            background: var(--accent-hover);
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 0 15px rgba(0,168,255,0.3);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0,168,255,0.5);
+        }
+
+        h2 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #1a1a2a;
+            color: var(--text);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent);
+            color: var(--text);
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            header button {
+                width: 100%;
+            }
+        }
+
+        /* شماره کارت و پرداخت */
+        .payment-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 15px 0;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <i class="fas fa-robot"></i>
+        <span>DARAK BOT</span>
+    </div>
+    <div>
+        <button class="activation-btn" onclick="showBotActivationSection()"><i class="fas fa-key"></i> فعال‌سازی ربات</button>
+        <button class="status-btn" onclick="showStatusCheck()"><i class="fas fa-search"></i> پیگیری وضعیت</button>
+        <button class="admin-btn" onclick="showAdminLogin()"><i class="fas fa-user-cog"></i> ادمین</button>
+    </div>
+</header>
+
+<section id="planSelection">
+    <div class="card">
+        <h2>انتخاب ربات و پلن</h2>
+        <select id="botSelect">
+            <option>ربات ۱</option>
+            <option>ربات ۲</option>
+            <option>ربات ۳</option>
+        </select>
+        <select id="planSelect">
+            <option>پلن پایه</option>
+            <option>پلن حرفه‌ای</option>
+            <option>پلن ویژه</option>
+        </select>
+        <p>برای پرداخت مبلغ، شماره کارت زیر را واریز کنید:</p>
+        <div class="payment-number">5022 2915 8551 0686</div>
+        <p>پس از واریز، کد تراکنش را در بخش فعالسازی ربات وارد کنید.</p>
+        <button class="btn" onclick="showBotActivationSection()">رفتن به فعالسازی ربات</button>
+    </div>
+</section>
+
+<section id="botActivation" class="hidden">
+    <div class="card">
+        <h2>فعالسازی ربات</h2>
+        <input type="text" placeholder="کد فعالسازی ربات">
+        <button class="btn">فعالسازی</button>
+    </div>
+</section>
+
+<section id="statusCheck" class="hidden">
+    <div class="card">
+        <h2>پیگیری وضعیت ربات</h2>
+        <input type="text" placeholder="شماره سفارش یا کد ربات">
+        <button class="btn">بررسی وضعیت</button>
+    </div>
+</section>
+
+<section id="adminLogin" class="hidden">
+    <div class="card">
+        <h2>ورود ادمین</h2>
+        <input type="text" placeholder="نام کاربری">
+        <input type="password" placeholder="رمز عبور">
+        <button class="btn">ورود</button>
+    </div>
+</section>
+
+<script>
+    function hideAllSections() {
+        document.getElementById('botActivation').classList.add('hidden');
+        document.getElementById('statusCheck').classList.add('hidden');
+        document.getElementById('adminLogin').classList.add('hidden');
+    }
+
+    function showBotActivationSection() {
+        hideAllSections();
+        document.getElementById('botActivation').scrollIntoView({ behavior: "smooth" });
+        document.getElementById('botActivation').classList.remove('hidden');
+    }
+
+    function showStatusCheck() {
+        hideAllSections();
+        document.getElementById('statusCheck').scrollIntoView({ behavior: "smooth" });
+        document.getElementById('statusCheck').classList.remove('hidden');
+    }
+
+    function showAdminLogin() {
+        hideAllSections();
+        document.getElementById('adminLogin').scrollIntoView({ behavior: "smooth" });
+        document.getElementById('adminLogin').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
